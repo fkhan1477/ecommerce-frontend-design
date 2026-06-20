@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Marketplace - Premium Enterprise Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="master-header">
+        <div class="header-container">
+            <div class="brand-block">
+                <button class="mobile-hamburger-btn" onclick="toggleDrawer(true)">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="logo-wrapper" onclick="navigateTo('home')">
+                    <div class="logo-square"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <span class="logo-text">Brand</span>
+                </div>
+            </div>
+
+            <div class="global-search-engine">
+                <input type="text" id="searchInput" placeholder="Search premium products...">
+                <select id="headerCategorySelect">
+                    <option value="All">All category</option>
+                    <option value="Automobiles">Automobiles</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                </select>
+                <button class="search-submit-btn" onclick="executeGlobalSearch()">Search</button>
+            </div>
+
+            <div class="header-action-nodes">
+                <div class="action-node" onclick="routeToProfileSystemState()"><i class="fa-solid fa-user"></i><span>Profile</span></div>
+                <div class="action-node" onclick="toggleChatbotWindow()"><i class="fa-solid fa-message"></i><span>Message</span></div>
+                <div class="action-node" onclick="routeToOrdersTabState()"><i class="fa-solid fa-heart"></i><span>Orders</span></div>
+                <div class="action-node cart-trigger" onclick="navigateTo('cart')">
+                    <i class="fa-solid fa-cart-shopping"></i><span>My cart</span>
+                    <span class="global-cart-counter" id="cartCounterBadge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+    <div class="mobile-navigation-drawer" id="mobileDrawer">
+        <div class="drawer-user-profile" onclick="routeToProfileSystemState(); toggleDrawer(false);">
+            <i class="fa-solid fa-circle-user" style="font-size:30px; color:var(--text-gray);"></i>
+            <span id="drawerUserLabel">Sign in | Register</span>
+        </div>
+        <nav class="drawer-menu-links">
+            <a href="#" onclick="navigateTo('home'); toggleDrawer(false);"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#" onclick="triggerCategoryRoute('Electronics'); toggleDrawer(false);"><i class="fa-solid fa-laptop"></i> Electronics</a>
+            <a href="#" onclick="triggerCategoryRoute('Clothing'); toggleDrawer(false);"><i class="fa-solid fa-shirt"></i> Clothes and wear</a>
+            <a href="#" onclick="triggerCategoryRoute('Automobiles'); toggleDrawer(false);"><i class="fa-solid fa-car"></i> Automobiles</a>
+        </nav>
+    </div>
+
+    <div class="mobile-category-ribbon">
+        <button class="ribbon-tag active" onclick="triggerCategoryRoute('All')">All category</button>
+        <button class="ribbon-tag" onclick="triggerCategoryRoute('Automobiles')">Automobiles</button>
+        <button class="ribbon-tag" onclick="triggerCategoryRoute('Electronics')">Gadgets</button>
+        <button class="ribbon-tag" onclick="triggerCategoryRoute('Clothing')">Clothes</button>
+    </div>
+
+    <main id="view-port">
+        
+        <section id="view-home" class="page-container active">
+            <div class="hero-grid-matrix">
+                <aside class="vertical-category-sidebar">
+                    <ul>
+                        <li class="active-sidebar-item" onclick="triggerCategoryRoute('Automobiles')">Automobiles</li>
+                        <li onclick="triggerCategoryRoute('Clothing')">Clothes and wear</li>
+                        <li onclick="triggerCategoryRoute('Electronics')">Computer and tech</li>
+                        <li onclick="triggerCategoryRoute('All')">More category</li>
+                    </ul>
+                </aside>
+                
+                <div class="main-promo-banner">
+                    <h3>Latest trending</h3>
+                    <h1>Electronic items</h1>
+                    <button class="promo-cta-btn" onclick="triggerCategoryRoute('Electronics')">Source now</button>
+                </div>
+
+                <div class="user-control-panel-card">
+                    <div class="user-greeting-row">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <p id="homeGreetingText">Hi, user<br>let's get started</p>
+                    </div>
+                    <button class="auth-btn-blue" id="homeJoinBtn" onclick="routeToProfileSystemState()">Join now</button>
+                    <button class="auth-btn-white" id="homeLogBtn" onclick="routeToProfileSystemState()">Log in</button>
+                    <div class="orange-incentive-card"><p>Send quotes with supplier preferences</p></div>
+                    <div class="teal-incentive-card"><p>Supplier quotes with fast response</p></div>
+                </div>
+            </div>
+
+            <div class="deals-countdown-container">
+                <div class="deal-timer-panel">
+                    <div>
+                        <h2>Deals and offers</h2>
+                        <p>Hygiene equipments</p>
+                    </div>
+                    <div class="countdown-clock">
+                        <div class="time-block"><span id="daysBox">04</span><p>Days</p></div>
+                        <div class="time-block"><span id="hoursBox">13</span><p>Hour</p></div>
+                        <div class="time-block"><span id="minBox">34</span><p>Min</p></div>
+                        <div class="time-block"><span id="secBox">56</span><p>Sec</p></div>
+                    </div>
+                </div>
+                <div class="deal-products-row" id="dealsContainer"></div>
+            </div>
+        </section>
+
+        <section id="view-catalogue" class="page-container">
+            <ul class="breadcrumb-trail">
+                <li>Home</li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li id="breadcrumbActiveCategory" class="current">Electronics</li>
+            </ul>
+
+            <div class="catalogue-split-architecture">
+                <aside class="refinement-sidebar">
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <ul class="filter-links-stack">
+                            <li onclick="triggerCategoryRoute('All')">All Products</li>
+                            <li onclick="triggerCategoryRoute('Automobiles')">Automobiles</li>
+                            <li onclick="triggerCategoryRoute('Electronics')">Electronics</li>
+                            <li onclick="triggerCategoryRoute('Clothing')">Clothing</li>
+                        </ul>
+                    </div>
+                    <hr class="filter-divider">
+                    <div class="filter-group">
+                        <h4>Brands</h4>
+                        <label class="custom-checkbox-row"><input type="checkbox" class="brand-selector-node" value="Apple" onchange="evaluateFilters()"> Apple</label>
+                        <label class="custom-checkbox-row"><input type="checkbox" class="brand-selector-node" value="Samsung" onchange="evaluateFilters()"> Samsung</label>
+                        <label class="custom-checkbox-row"><input type="checkbox" class="brand-selector-node" value="Poco" onchange="evaluateFilters()"> Poco</label>
+                    </div>
+                </aside>
+
+                <div class="results-viewport-area">
+                    <div class="results-toolbar-header">
+                        <div><span id="matchingItemsCount">0</span> items inside <strong id="catalogueHeaderTitle">Category</strong></div>
+                        <div class="toolbar-controls-right">
+                            <button class="view-mode-toggle active" id="listToggleBtn" onclick="toggleLayoutMode('list')"><i class="fa-solid fa-list"></i></button>
+                            <button class="view-mode-toggle" id="gridToggleBtn" onclick="toggleLayoutMode('grid')"><i class="fa-solid fa-table-cells"></i></button>
+                        </div>
+                    </div>
+                    <div class="active-chips-line" id="activeFilterChipsContainer"></div>
+                    <div id="catalogRenderGrid" class="layout-list-mode"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-detail" class="page-container">
+            <div class="detail-grid-wrapper">
+                <div class="gallery-column-node">
+                    <div class="main-stage-frame"><img id="primaryDetailImageTarget" src="" alt="View"></div>
+                    <div class="thumbnail-strip-carousel" id="detailThumbsContainer"></div>
+                </div>
+
+                <div class="product-core-intel-node">
+                    <div class="stock-badge"><i class="fa-solid fa-check"></i> In stock</div>
+                    <h2 id="detailProductTitle">Product Title Placement</h2>
+                    <div class="review-meta-row">
+                        <div class="star-rating-score"><i class="fa-solid fa-star"></i> 4.8</div>
+                        <span>• 32 reviews • 154 sold</span>
+                    </div>
+
+                    <div class="wholesale-pricing-tiers-panel">
+                        <div class="price-tier-card">
+                            <h3 id="tierPriceLabel1">$0.00</h3>
+                            <p>50-100 pcs</p>
+                        </div>
+                        <div class="price-tier-card">
+                            <h3 id="tierPriceLabel2">$0.00</h3>
+                            <p>100-700 pcs</p>
+                        </div>
+                        <div class="price-tier-card">
+                            <h3 id="tierPriceLabel3">$0.00</h3>
+                            <p>700+ pcs</p>
+                        </div>
+                    </div>
+
+                    <table class="specification-data-table">
+                        <tr><td>Price:</td><td class="negotiable-highlight">Negotiable / Volume Based</td></tr>
+                        <tr><td>Type:</td><td>Classic Retail Edition</td></tr>
+                        <tr><td>Customization:</td><td>Customized packaging enabled</td></tr>
+                    </table>
+
+                    <div class="detail-actions-footer-row">
+                        <button class="primary-add-to-cart-cta" id="detailAddToCartActionBtn">Add To Cart</button>
+                        <button class="secondary-wishlist-btn"><i class="fa-solid fa-heart"></i> Save for later</button>
+                    </div>
+                </div>
+
+                <div class="supplier-card-sidebar">
+                    <div class="supplier-card-header-row">
+                        <div class="supplier-logo-avatar">M</div>
+                        <div>
+                            <h4>Guanjoi Trading LLC</h4>
+                            <p style="font-size:12px; color:var(--text-gray);">Verified Exporter</p>
+                        </div>
+                    </div>
+                    <hr class="card-rule">
+                    <div class="supplier-meta-lines-stack">
+                        <p><i class="fa-solid fa-shield-halved"></i> Trade Assurance</p>
+                        <p><i class="fa-solid fa-flag"></i> Worldwide Shipping</p>
+                    </div>
+                    <button class="supplier-inquiry-cta-btn" onclick="alert('Inquiry successfully sent!')">Send inquiry</button>
+                    <button class="supplier-profile-view-btn">Seller's profile</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-cart" class="page-container">
+            <div class="shopping-cart-split-layout">
+                <div class="cart-items-master-panel">
+                    <h2 id="cartHeaderQuantityLabel">My cart (0)</h2>
+                    <div id="cartItemsContainerList"></div>
+                    <div class="cart-action-utilities-bar">
+                        <button class="back-to-shop-btn" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i> Back to shop</button>
+                        <button class="clear-all-cart-items-btn" onclick="wipeCartState()">Remove all</button>
+                    </div>
+                </div>
+
+                <div class="cart-summary-calculations-sidebar">
+                    <div class="coupon-activation-wrapper">
+                        <p>Have a coupon?</p>
+                        <div class="coupon-form-row">
+                            <input type="text" id="couponCodeInput" placeholder="Try code: 'DISCOUNT2026'">
+                            <button class="coupon-apply-btn" onclick="applyCouponDiscountCode()">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="pricing-summary-card-panel">
+                        <div class="calc-row"><span>Subtotal:</span><span id="summarySubtotalLabel">$0.00</span></div>
+                        <div class="calc-row text-red"><span>Discount:</span><span id="summaryDiscountLabel">-$0.00</span></div>
+                        <div class="calc-row text-green"><span>Tax (Estimated 1%):</span><span id="summaryTaxLabel">+$0.00</span></div>
+                        <hr class="summary-separator-rule">
+                        <div class="calc-row total-grand-label"><span>Total:</span><span id="summaryGrandTotalLabel">$0.00</span></div>
+                        <button class="checkout-execution-cta-btn" onclick="alert('Proceeding to Checkout Secured Pipelines!')">Checkout</button>
+                        <div class="payment-badges-row">
+                            <i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i><i class="fa-brands fa-cc-paypal"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-auth-gate" class="page-container">
+            <div id="view-profile-gateway">
+                <div class="auth-toggle-header">
+                    <button class="auth-tab-btn active" id="tabLoginBtn" onclick="toggleAuthFormMode('login')">Login</button>
+                    <button class="auth-tab-btn" id="tabSignupBtn" onclick="toggleAuthFormMode('signup')">Register</button>
+                </div>
+                <div id="authAlertBox" style="color:var(--discount-red); font-size:13px; margin-bottom:12px; text-align:center;"></div>
+                
+                <div class="auth-input-group" id="signupNameGroup" style="display: none;">
+                    <label>Full Name</label>
+                    <input type="text" id="authNameInput" placeholder="John Doe">
+                </div>
+                <div class="auth-input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="authEmailInput" placeholder="name@example.com">
+                </div>
+                <div class="auth-input-group">
+                    <label>Password</label>
+                    <input type="password" id="authPasswordInput" placeholder="••••••••">
+                </div>
+                <button class="auth-submit-action-btn" id="authSubmitActionBtn" onclick="handleAuthFormSubmission()">Process Connection</button>
+            </div>
+        </section>
+
+        <section id="view-profile-dashboard" class="page-container">
+            <div class="info-dashboard-matrix">
+                <aside class="info-nav-sidebar">
+                    <h3>Manage Account</h3>
+                    <div class="info-sidebar-link active" id="infoTabProfile" onclick="toggleDashboardTab('profile')"><i class="fa-solid fa-id-card"></i> My Profile</div>
+                    <div class="info-sidebar-link" id="infoTabOrders" onclick="toggleDashboardTab('orders')"><i class="fa-solid fa-box-open"></i> Orders & Tracking</div>
+                    <div class="info-sidebar-link profile-logout-action-link" onclick="executeAccountLogout()"><i class="fa-solid fa-power-off"></i> Log Out</div>
+                </aside>
+
+                <div class="info-workspace-frame">
+                    <div id="infoDashboardProfileContent">
+                        <div class="profile-hero-badge-card">
+                            <div class="profile-avatar-large" id="dashboardAvatarNode">U</div>
+                            <div class="profile-meta-details">
+                                <h2 id="dashboardUserNameLabel">Registered User</h2>
+                                <p id="dashboardUserEmailLabel">user@domain.com</p>
+                            </div>
+                        </div>
+                        <div class="info-data-fields-grid">
+                            <div class="info-field-box"><span>Account Status</span><strong>Verified Active Customer</strong></div>
+                            <div class="info-field-box"><span>Registered Location</span><strong>Pakistan</strong></div>
+                            <div class="info-field-box"><span>Security Token</span><strong>SHA-256 MultiSession</strong></div>
+                            <div class="info-field-box"><span>Default Currency</span><strong>USD ($)</strong></div>
+                        </div>
+                    </div>
+
+                    <div id="infoDashboardOrdersContent" style="display: none;">
+                        <h2 style="font-size:18px; margin-bottom:20px;">Active Order Shipments</h2>
+                        <div class="order-tracking-card-strip">
+                            <div><strong>Order #TRK-9838102</strong><p style="font-size:13px; color:var(--text-gray); margin-top:2px;">Item: Apple iPhone 12 Pro Max</p></div>
+                            <div class="tracking-status-pill">Processing Dispatch</div>
+                        </div>
+                        <div class="order-tracking-card-strip">
+                            <div><strong>Order #TRK-1092831</strong><p style="font-size:13px; color:var(--text-gray); margin-top:2px;">Item: Mens Long Sleeve T-shirt</p></div>
+                            <div class="tracking-status-pill" style="background-color:var(--light-teal); color:var(--green-checkout);">In Transit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="chatbot-toggle-anchor-btn" onclick="toggleChatbotWindow()"><i class="fa-solid fa-comment-dots"></i></div>
+    
+    <div class="chatbot-container-window" id="chatbotWindowOverlay">
+        <div class="chatbot-header-bar">
+            <div class="chatbot-header-profile"><i class="fa-solid fa-robot"></i> <strong>Support Assistant</strong></div>
+            <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="toggleChatbotWindow()"></i>
+        </div>
+        <div class="chatbot-messages-log-area" id="chatbotChatLogs">
+            <div class="chat-bubble bot">Hello! Welcome to our verified system. How can I guide you today? Select a question underneath.</div>
+        </div>
+        <div class="chatbot-interactive-options-row">
+            <button class="chatbot-suggested-query-btn" onclick="processBotResponse('order')">How do I place an order?</button>
+            <button class="chatbot-suggested-query-btn" onclick="processBotResponse('delivery')">When will my order deliver?</button>
+            <button class="chatbot-suggested-query-btn" onclick="processBotResponse('search')">How to search or filter products?</button>
+            <button class="chatbot-suggested-query-btn" onclick="processBotResponse('coupon')">How to check active coupon discounts?</button>
+        </div>
+    </div>
+
+    <section class="newsletter-subscription-strip">
+        <h2>Subscribe on our newsletter</h2>
+        <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+        <div class="newsletter-input-form-block">
+            <div class="input-icon-frame"><input type="email" placeholder="Email address"></div>
+            <button type="button" class="newsletter-btn" onclick="alert('Subscribed successfully!')">Subscribe</button>
+        </div>
+    </section>
+
+    <footer class="master-footer-node">
+        <div class="footer-columns-grid">
+            <div class="footer-identity-column">
+                <div class="logo-wrapper"><div class="logo-square"><i class="fa-solid fa-bag-shopping"></i></div><span class="logo-text">Brand</span></div>
+                <p class="brand-pitch-paragraph">Best platform solutions mapping global commercial product distributions.</p>
+                <div class="footer-social-icon-row">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-column"><h4>About</h4><a href="#">About Us</a><a href="#">Find store</a></div>
+            <div class="footer-links-column"><h4>Partnership</h4><a href="#">About Us</a><a href="#">Find store</a></div>
+            <div class="footer-links-column"><h4>Information</h4><a href="#">Help Center</a><a href="#">Money Refund</a></div>
+            <div class="footer-links-column"><h4>For users</h4><a href="#">Login</a><a href="#">Register</a></div>
+        </div>
+        <hr class="footer-horizontal-rule">
+        <div class="footer-bottom-meta-bar"><span>© 2026 Ecommerce. All Rights Reserved.</span><span>English 🇺🇸 <i class="fa-solid fa-chevron-up"></i></span></div>
+    </footer>
+
+    <script>
+        // FIXED DATABASES LINKS - AUTOMOBILE IMAGE LOAD RESTORED CORRECTLY WITH PREMIUM RESOURCE
+        const PRODUCT_DATABASE = [
+            { id: 'auto-1', title: 'High Performance Automobile Brake Discs Kit', price: 145.00, originalPrice: 180.00, category: 'Automobiles', brand: 'Poco', image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=500&q=80', desc: 'Professional grade high friction thermal dissipation brake disc configurations.' },
+            { id: 'auto-2', title: 'Apple Dashboard Electronic Smart Diagnostic Hub', price: 420.00, originalPrice: 500.00, category: 'Automobiles', brand: 'Apple', image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&q=80', desc: 'Smart instrumentation cluster arrays with multi-layer hardware control optimization.' },
+            { id: 'elec-1', title: 'Apple iPhone 12 Pro Max - 256GB Silver Special Edition', price: 988.00, originalPrice: 1128.00, category: 'Electronics', brand: 'Apple', image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500', desc: 'Super Retina XDR display parameters with verified computational processing performance matrices.' },
+            { id: 'elec-2', title: 'Samsung Galaxy S21 Ultra Active Flagship Dark Grey', price: 799.00, originalPrice: 899.00, category: 'Electronics', brand: 'Samsung', image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500', desc: 'Pro-grade high resolution multi-lens array system capture engineering.' },
+            { id: 'elec-3', title: 'Pocco X3 Pro Gaming Edition Carbon Titanium Matrix', price: 249.00, originalPrice: 299.00, category: 'Electronics', brand: 'Poco', image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500', desc: 'High fluid refresh rate processing engine optimize layouts tailored specifically for gaming.' },
+            { id: 'cloth-1', title: 'Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle', price: 98.00, originalPrice: 120.00, category: 'Clothing', brand: 'Samsung', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500', desc: 'Premium breathable weave patterns structured meticulously to retain form factor.' }
+        ];
+
+        let APP_STATE = {
+            cart: [],
+            activeLayoutMode: 'list',
+            currentActiveRouteCategory: 'Electronics',
+            filters: { selectedBrands: [], querySearchString: '' },
+            appliedCouponDiscountValue: 0.00,
+            userAuthenticatedSession: null,
+            authFormCurrentMode: 'login'
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            executeAutomatedCountdownTimer();
+            populateHomepageDealsRow();
+            evaluateFilters();
+            synchronizeCartCounterUI();
+        });
+
+        function navigateTo(targetViewId) {
+            document.querySelectorAll('.page-container').forEach(view => view.classList.remove('active'));
+            document.getElementById(`view-${targetViewId}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function triggerCategoryRoute(categoryName) {
+            APP_STATE.currentActiveRouteCategory = categoryName;
+            document.getElementById('catalogueHeaderTitle').innerText = categoryName === 'All' ? 'All Verified Categories' : categoryName;
+            document.getElementById('breadcrumbActiveCategory').innerText = categoryName;
+            evaluateFilters();
+            navigateTo('catalogue');
+        }
+
+        function executeAutomatedCountdownTimer() {
+            let clockSeconds = 345600;
+            setInterval(() => {
+                clockSeconds--;
+                if(clockSeconds <= 0) return;
+                document.getElementById('daysBox').innerText = String(Math.floor(clockSeconds / 86400)).padStart(2, '0');
+                document.getElementById('hoursBox').innerText = String(Math.floor((clockSeconds % 86400) / 3600)).padStart(2, '0');
+                document.getElementById('minBox').innerText = String(Math.floor((clockSeconds % 3600) / 60)).padStart(2, '0');
+                document.getElementById('secBox').innerText = String(clockSeconds % 60).padStart(2, '0');
+            }, 1000);
+        }
+
+        function populateHomepageDealsRow() {
+            const container = document.getElementById('dealsContainer');
+            container.innerHTML = '';
+            PRODUCT_DATABASE.forEach(prod => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'deal-product-card';
+                itemCard.onclick = () => routeToProductDetailPage(prod.id);
+                itemCard.innerHTML = `
+                    <img src="${prod.image}">
+                    <h4>${prod.title.substring(0, 16)}...</h4>
+                    <span class="discount-badge-pill">-${Math.round((prod.originalPrice-prod.price)/prod.originalPrice*100)}%</span>
+                `;
+                container.appendChild(itemCard);
+            });
+        }
+
+        function executeGlobalSearch() {
+            APP_STATE.filters.querySearchString = document.getElementById('searchInput').value.trim();
+            APP_STATE.currentActiveRouteCategory = document.getElementById('headerCategorySelect').value;
+            evaluateFilters();
+            navigateTo('catalogue');
+        }
+
+        function evaluateFilters() {
+            const checkedBrands = [];
+            document.querySelectorAll('.brand-selector-node:checked').forEach(cb => checkedBrands.push(cb.value));
+            APP_STATE.filters.selectedBrands = checkedBrands;
+
+            let dataset = PRODUCT_DATABASE;
+            if(APP_STATE.currentActiveRouteCategory !== 'All') {
+                dataset = dataset.filter(p => p.category.toLowerCase() === APP_STATE.currentActiveRouteCategory.toLowerCase());
+            }
+            if(APP_STATE.filters.selectedBrands.length > 0) {
+                dataset = dataset.filter(p => APP_STATE.filters.selectedBrands.includes(p.brand));
+            }
+            if(APP_STATE.filters.querySearchString !== '') {
+                dataset = dataset.filter(p => p.title.toLowerCase().includes(APP_STATE.filters.querySearchString.toLowerCase()));
+            }
+
+            document.getElementById('matchingItemsCount').innerText = dataset.length;
+            renderCatalogueDisplayZone(dataset);
+            renderFilterTokenChips();
+        }
+
+        function renderFilterTokenChips() {
+            const container = document.getElementById('activeFilterChipsContainer');
+            container.innerHTML = '';
+            APP_STATE.filters.selectedBrands.forEach(b => {
+                container.innerHTML += `<div class="filter-chip-token">${b} <i class="fa-solid fa-xmark" onclick="removeBrandFilterNode('${b}')"></i></div>`;
+            });
+        }
+
+        function removeBrandFilterNode(brandName) {
+            const cb = document.querySelector(`.brand-selector-node[value="${brandName}"]`);
+            if(cb) cb.checked = false;
+            evaluateFilters();
+        }
+
+        function toggleLayoutMode(mode) {
+            APP_STATE.activeLayoutMode = mode;
+            document.getElementById('listToggleBtn').classList.toggle('active', mode === 'list');
+            document.getElementById('gridToggleBtn').classList.toggle('active', mode === 'grid');
+            document.getElementById('catalogRenderGrid').className = mode === 'grid' ? 'layout-grid-mode' : 'layout-list-mode';
+            evaluateFilters();
+        }
+
+        function renderCatalogueDisplayZone(filteredProducts) {
+            const container = document.getElementById('catalogRenderGrid');
+            container.innerHTML = '';
+            filteredProducts.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'catalogue-product-item-card';
+                card.innerHTML = `
+                    <div class="card-img-frame" onclick="routeToProductDetailPage('${prod.id}')"><img src="${prod.image}"></div>
+                    <div class="card-info-frame">
+                        <h3 onclick="routeToProductDetailPage('${prod.id}')">${prod.title}</h3>
+                        <div class="card-pricing-block"><span class="current-price">$${prod.price.toFixed(2)}</span><span class="slashed-original-price">$${prod.originalPrice.toFixed(2)}</span></div>
+                        <div class="card-rating-row"><i class="fa-solid fa-star"></i> 4.5 Stars • Verified Supplier</div>
+                        ${APP_STATE.activeLayoutMode === 'list' ? `<p class="card-description-snippet">${prod.desc}</p>` : ''}
+                        <span class="view-details-text-link" onclick="routeToProductDetailPage('${prod.id}')">View details</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function routeToProductDetailPage(productId) {
+            const match = PRODUCT_DATABASE.find(p => p.id === productId);
+            if(!match) return;
+
+            document.getElementById('primaryDetailImageTarget').src = match.image;
+            document.getElementById('detailProductTitle').innerText = match.title;
+            document.getElementById('tierPriceLabel1').innerText = `$${match.price.toFixed(2)}`;
+            document.getElementById('tierPriceLabel2').innerText = `$${(match.price * 0.95).toFixed(2)}`;
+            document.getElementById('tierPriceLabel3').innerText = `$${(match.price * 0.90).toFixed(2)}`;
+
+            const thumbStrip = document.getElementById('detailThumbsContainer');
+            thumbStrip.innerHTML = '';
+            for(let i=0; i<3; i++) {
+                thumbStrip.innerHTML += `<img src="${match.image}" class="thumb-node ${i===0?'active-thumb':''}">`;
+            }
+
+            document.getElementById('detailAddToCartActionBtn').onclick = () => executeCartProductInsertion(match.id);
+            navigateTo('detail');
+        }
+
+        function executeCartProductInsertion(productId) {
+            const targetProd = PRODUCT_DATABASE.find(p => p.id === productId);
+            const duplicateCheck = APP_STATE.cart.find(item => item.product.id === productId);
+            if(duplicateCheck) duplicateCheck.quantity++; else APP_STATE.cart.push({ product: targetProd, quantity: 1 });
+            synchronizeCartCounterUI();
+            navigateTo('cart');
+        }
+
+        function adjustCartLineQuantity(productId, newQtyValue) {
+            const matchIndex = APP_STATE.cart.findIndex(item => item.product.id === productId);
+            if(matchIndex !== -1) APP_STATE.cart[matchIndex].quantity = parseInt(newQtyValue);
+            synchronizeCartCounterUI();
+        }
+
+        function dropCartItemEntirely(productId) {
+            APP_STATE.cart = APP_STATE.cart.filter(item => item.product.id !== productId);
+            synchronizeCartCounterUI();
+        }
+
+        function wipeCartState() {
+            APP_STATE.cart = [];
+            APP_STATE.appliedCouponDiscountValue = 0.00;
+            synchronizeCartCounterUI();
+        }
+
+        function applyCouponDiscountCode() {
+            const code = document.getElementById('couponCodeInput').value.trim();
+            if(APP_STATE.cart.length === 0) {
+                alert('Add products to cart first.');
+                return;
+            }
+            if(code.toUpperCase() === 'DISCOUNT2026') {
+                APP_STATE.appliedCouponDiscountValue = 60.00;
+                synchronizeCartCounterUI();
+                alert('Success! Code applied matching specifications (-$60.00).');
+            } else {
+                alert('Invalid Code! Try using "DISCOUNT2026".');
+            }
+        }
+
+        function synchronizeCartCounterUI() {
+            const aggregateQty = APP_STATE.cart.reduce((acc, item) => acc + item.quantity, 0);
+            document.getElementById('cartCounterBadge').innerText = aggregateQty;
+            document.getElementById('cartHeaderQuantityLabel').innerText = `My cart (${APP_STATE.cart.length})`;
+
+            const container = document.getElementById('cartItemsContainerList');
+            container.innerHTML = '';
+
+            let aggregateRunningSubtotalPrice = 0;
+            APP_STATE.cart.forEach(lineItem => {
+                const lineCost = lineItem.product.price * lineItem.quantity;
+                aggregateRunningSubtotalPrice += lineCost;
+
+                const row = document.createElement('div');
+                row.className = 'cart-item-row-node';
+                row.innerHTML = `
+                    <div class="cart-left-block-layout">
+                        <img src="${lineItem.product.image}">
+                        <div class="cart-item-meta-description">
+                            <h3>${lineItem.product.title}</h3>
+                            <p class="variant-meta-text">Brand: ${lineItem.product.brand}</p>
+                            <div class="cart-utility-buttons-row">
+                                <button class="btn-remove-node" onclick="dropCartItemEntirely('${lineItem.product.id}')">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-right-block-layout">
+                        <strong class="line-total-price-label">$${lineCost.toFixed(2)}</strong>
+                        <select class="cart-qty-dropdown-node" onchange="adjustCartLineQuantity('${lineItem.product.id}', this.value)">
+                            ${[1,2,3,5,10].map(v => `<option value="${v}" ${lineItem.quantity === v ? 'selected' : ''}>Qty: ${v}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            let taxAllocation = aggregateRunningSubtotalPrice > 0 ? 14.00 : 0.00;
+            let grandTotalSum = Math.max(0, aggregateRunningSubtotalPrice + taxAllocation);
+            if(APP_STATE.appliedCouponDiscountValue > 0) grandTotalSum = Math.max(0, (aggregateRunningSubtotalPrice - APP_STATE.appliedCouponDiscountValue) + taxAllocation);
+
+            document.getElementById('summarySubtotalLabel').innerText = `$${aggregateRunningSubtotalPrice.toFixed(2)}`;
+            document.getElementById('summaryDiscountLabel').innerText = `-$${APP_STATE.appliedCouponDiscountValue.toFixed(2)}`;
+            document.getElementById('summaryTaxLabel').innerText = `+$${taxAllocation.toFixed(2)}`;
+            document.getElementById('summaryGrandTotalLabel').innerText = `$${grandTotalSum.toFixed(2)}`;
+        }
+
+        function routeToProfileSystemState() {
+            if(APP_STATE.userAuthenticatedSession) navigateTo('profile-dashboard');
+            else navigateTo('auth-gate');
+        }
+
+        function routeToOrdersTabState() {
+            if(APP_STATE.userAuthenticatedSession) {
+                navigateTo('profile-dashboard');
+                toggleDashboardTab('orders');
+            } else {
+                alert('Please sign-in to view orders track dashboards.');
+                navigateTo('auth-gate');
+            }
+        }
+
+        function toggleAuthFormMode(mode) {
+            APP_STATE.authFormCurrentMode = mode;
+            document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+            document.getElementById('tabSignupBtn').classList.toggle('active', mode === 'signup');
+            document.getElementById('signupNameGroup').style.display = mode === 'signup' ? 'flex' : 'none';
+            document.getElementById('authAlertBox').innerText = '';
+        }
+
+        function handleAuthFormSubmission() {
+            const email = document.getElementById('authEmailInput').value.trim();
+            const pass = document.getElementById('authPasswordInput').value.trim();
+            const name = document.getElementById('authNameInput').value.trim();
+
+            if(!email || !pass || (APP_STATE.authFormCurrentMode === 'signup' && !name)) {
+                document.getElementById('authAlertBox').innerText = 'Please populate all active fields completely.';
+                return;
+            }
+
+            APP_STATE.userAuthenticatedSession = email;
+            document.getElementById('drawerUserLabel').innerText = `Hi, ${APP_STATE.authFormCurrentMode === 'signup' ? name : email.split('@')[0]}`;
+            document.getElementById('homeGreetingText').innerHTML = `Welcome back,<br><strong>${APP_STATE.authFormCurrentMode === 'signup' ? name : email.split('@')[0]}</strong>`;
+            document.getElementById('homeJoinBtn').style.display = 'none';
+            document.getElementById('homeLogBtn').style.display = 'none';
+
+            document.getElementById('dashboardUserNameLabel').innerText = APP_STATE.authFormCurrentMode === 'signup' ? name : email.split('@')[0];
+            document.getElementById('dashboardUserEmailLabel').innerText = email;
+            document.getElementById('dashboardAvatarNode').innerText = (APP_STATE.authFormCurrentMode === 'signup' ? name : email)[0].toUpperCase();
+
+            routeToProfileSystemState();
+        }
+
+        function executeAccountLogout() {
+            APP_STATE.userAuthenticatedSession = null;
+            document.getElementById('drawerUserLabel').innerText = "Sign in | Register";
+            document.getElementById('homeGreetingText').innerHTML = "Hi, user<br>let's get started";
+            document.getElementById('homeJoinBtn').style.display = 'block';
+            document.getElementById('homeLogBtn').style.display = 'block';
+            navigateTo('home');
+        }
+
+        function toggleDashboardTab(tabName) {
+            document.getElementById('infoTabProfile').classList.toggle('active', tabName === 'profile');
+            document.getElementById('infoTabOrders').classList.toggle('active', tabName === 'orders');
+            document.getElementById('infoDashboardProfileContent').style.display = tabName === 'profile' ? 'block' : 'none';
+            document.getElementById('infoDashboardOrdersContent').style.display = tabName === 'orders' ? 'block' : 'none';
+        }
+
+        function toggleChatbotWindow() {
+            const botWin = document.getElementById('chatbotWindowOverlay');
+            botWin.style.display = (botWin.style.display === 'none' || botWin.style.display === '') ? 'flex' : 'none';
+        }
+
+        function processBotResponse(topicKey) {
+            const logs = document.getElementById('chatbotChatLogs');
+            let userMsg = ""; let botMsg = "";
+
+            switch(topicKey) {
+                case 'order':
+                    userMsg = "How do I place an order?";
+                    botMsg = "To place an order, select a product to view details, click the blue 'Add to Cart' button, review quantities inside the cart view, and click green 'Checkout' button.";
+                    break;
+                case 'delivery':
+                    userMsg = "When will my order deliver?";
+                    botMsg = "Standard regional delivery timelines operate between 3 to 5 business days. You can monitor actual dispatch paths inside the 'Orders & Tracking' profile sub-tab.";
+                    break;
+                case 'search':
+                    userMsg = "How to search or filter products?";
+                    botMsg = "Type query tokens inside global main search utility input fields at top headers, or apply left structural brand checkboxes (Apple, Samsung, Poco) in listings grids.";
+                    break;
+                case 'coupon':
+                    userMsg = "How to check active coupon discounts?";
+                    botMsg = "Use coupon alphanumeric token key 'DISCOUNT2026' inside summary panel inputs on cart page to claim dynamic layout specification updates.";
+                    break;
+            }
+
+            logs.innerHTML += `<div class="chat-bubble user">${userMsg}</div>`;
+            setTimeout(() => {
+                logs.innerHTML += `<div class="chat-bubble bot">${botMsg}</div>`;
+                logs.scrollTop = logs.scrollHeight;
+            }, 300);
+        }
+
+        function toggleDrawer(open) {
+            document.getElementById('mobileDrawer').classList.toggle('open', open);
+            document.getElementById('drawerOverlay').classList.toggle('open', open);
+        }
+    </script>
+</body>
+</html>
